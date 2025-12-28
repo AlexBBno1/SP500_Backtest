@@ -1,0 +1,34 @@
+# S&P 500 Backtest Research Framework
+# Python >= 3.9
+
+# Data fetching
+yfinance>=0.2.36
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Data storage
+pyarrow>=14.0.0  # For parquet support
+
+# Technical indicators
+ta>=0.11.0  # Technical Analysis library
+
+# CLI and configuration
+click>=8.1.0
+python-dotenv>=1.0.0
+
+# Progress bars
+tqdm>=4.66.0
+
+# Reporting
+tabulate>=0.9.0  # For markdown tables
+jinja2>=3.1.0    # For HTML reports
+
+# Development/Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: Visualization
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+

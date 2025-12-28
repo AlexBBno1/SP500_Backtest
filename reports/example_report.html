@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtest Results</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --positive: #22c55e;
+            --negative: #ef4444;
+            --border: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .stat-value.positive { color: var(--positive); }
+        .stat-value.negative { color: var(--negative); }
+        
+        section {
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: rgba(59, 130, 246, 0.1);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .positive { color: var(--positive); }
+        .negative { color: var(--negative); }
+        
+        .params {
+            font-family: 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        footer {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Backtest Results</h1>
+            <div class="timestamp">Generated: 2025-12-26 21:25:57</div>
+        </header>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Combinations</div>
+                <div class="stat-value">8</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Strategies Tested</div>
+                <div class="stat-value">1</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Best Sharpe (OOS)</div>
+                <div class="stat-value positive">0.15</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Best Return (OOS)</div>
+                <div class="stat-value positive">1.2%</div>
+            </div>
+        </div>
+        
+        <section>
+            <h2>Top Performers by Sharpe Ratio</h2>
+            <table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Parameters</th>
+<th>Sharpe</th>
+<th>Ann. Return</th>
+<th>Max DD</th>
+<th>Trades</th>
+<th>Win Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 10, 'long_window': 50, 'ma_typ...</td>
+<td class="positive">0.15</td>
+<td class="positive">1.2%</td>
+<td class="negative">28.9%</td>
+<td class="">30</td>
+<td class="positive">20.7%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 5, 'long_window': 30, 'ma_type...</td>
+<td class="positive">0.09</td>
+<td class="negative">-0.1%</td>
+<td class="negative">27.3%</td>
+<td class="">44</td>
+<td class="positive">27.9%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 5, 'long_window': 50, 'ma_type...</td>
+<td class="positive">0.08</td>
+<td class="negative">-0.3%</td>
+<td class="negative">29.6%</td>
+<td class="">38</td>
+<td class="positive">24.3%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 10, 'long_window': 30, 'ma_typ...</td>
+<td class="negative">-0.11</td>
+<td class="negative">-3.7%</td>
+<td class="negative">36.1%</td>
+<td class="">42</td>
+<td class="positive">24.4%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 10, 'long_window': 50, 'ma_typ...</td>
+<td class="negative">-0.14</td>
+<td class="negative">-2.7%</td>
+<td class="negative">41.0%</td>
+<td class="">67</td>
+<td class="positive">19.7%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 10, 'long_window': 30, 'ma_typ...</td>
+<td class="negative">-0.24</td>
+<td class="negative">-3.8%</td>
+<td class="negative">45.9%</td>
+<td class="">76</td>
+<td class="positive">21.3%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 5, 'long_window': 30, 'ma_type...</td>
+<td class="negative">-0.31</td>
+<td class="negative">-4.3%</td>
+<td class="negative">51.5%</td>
+<td class="">102</td>
+<td class="positive">22.8%</td>
+</tr>
+<tr>
+<td class="">MACrossoverStrategy</td>
+<td class="params">{'short_window': 5, 'long_window': 50, 'ma_type...</td>
+<td class="negative">-0.35</td>
+<td class="negative">-4.6%</td>
+<td class="negative">53.9%</td>
+<td class="">79</td>
+<td class="positive">19.2%</td>
+</tr>
+</tbody>
+</table>
+        </section>
+        
+        <footer>
+            <p>⚠️ Past performance does not guarantee future results. Transaction costs included.</p>
+            <p>Data source: SPY ETF (Yahoo Finance)</p>
+        </footer>
+    </div>
+</body>
+</html>
